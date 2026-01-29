@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow | Modern Task Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    integrity="sha512-RXf+QSDCUQs6Q0uH0B1eZl+6x6ZC8s+zM4dPsK5g1xBffJbYF8Vqz8G6M0F6G7iU1kK3mj6G1F5nG6Q5Kk5R0g=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">TaskFlow</p>
+        <h1>Organize your day in style</h1>
+        <p class="subtitle">Add tasks, stay focused, and celebrate every completion.</p>
+      </div>
+      <div class="hero-badge">
+        <i class="fa-solid fa-sparkles"></i>
+        <span>Built for momentum</span>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="panel create">
+        <h2>Create a task</h2>
+        <p>Capture every idea with a title and a quick description.</p>
+        <form id="task-form">
+          <label>
+            Title
+            <input type="text" id="task-title" placeholder="Plan weekly sprint" required />
+          </label>
+          <label>
+            Description
+            <textarea id="task-desc" placeholder="Outline priorities and assign owners"></textarea>
+          </label>
+          <button type="submit" class="primary">
+            <i class="fa-solid fa-plus"></i>
+            Add task
+          </button>
+        </form>
+        <div class="stats">
+          <div>
+            <span class="stat-label">Active tasks</span>
+            <span id="active-count" class="stat-value">0</span>
+          </div>
+          <div>
+            <span class="stat-label">Total tasks</span>
+            <span id="total-count" class="stat-value">0</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel list">
+        <div class="list-header">
+          <h2>Your tasks</h2>
+          <div class="filters" role="tablist">
+            <button class="filter-btn active" data-filter="all" role="tab">All</button>
+            <button class="filter-btn" data-filter="active" role="tab">Active</button>
+            <button class="filter-btn" data-filter="completed" role="tab">Completed</button>
+          </div>
+        </div>
+        <div id="task-list" class="task-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <template id="task-template">
+    <article class="task-card">
+      <label class="checkbox">
+        <input type="checkbox" />
+        <span class="checkmark"></span>
+      </label>
+      <div class="task-content">
+        <h3></h3>
+        <p></p>
+      </div>
+      <div class="task-actions">
+        <button class="icon-button" data-action="delete" aria-label="Delete task">
+          <i class="fa-regular fa-trash-can"></i>
+        </button>
+      </div>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
