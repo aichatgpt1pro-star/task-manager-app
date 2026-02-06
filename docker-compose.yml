@@ -1,0 +1,53 @@
+version: "3.9"
+services:
+  db:
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_USER: masjid
+      POSTGRES_PASSWORD: masjid
+      POSTGRES_DB: masjid
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+  redis:
+    image: redis:7
+    restart: always
+    ports:
+      - "6379:6379"
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg2://masjid:masjid@db:5432/masjid
+      REDIS_URL: redis://redis:6379/0
+      JWT_SECRET: change-me
+      STRIPE_API_KEY: sk_test_change_me
+      STRIPE_WEBHOOK_SECRET: whsec_change_me
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+      - redis
+  web-admin:
+    image: node:20
+    working_dir: /app
+    volumes:
+      - ./web-admin:/app
+    command: bash -c "npm install && npm run dev"
+    ports:
+      - "3001:3001"
+    depends_on:
+      - backend
+  public-web:
+    image: node:20
+    working_dir: /app
+    volumes:
+      - ./public-web:/app
+    command: bash -c "npm install && npm run dev"
+    ports:
+      - "3002:3002"
+    depends_on:
+      - backend
+volumes:
+  postgres_data:
